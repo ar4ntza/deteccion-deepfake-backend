@@ -1,4 +1,5 @@
 # Despliegue del backend en Render (Blueprint).
+services:
   - type: web
     name: detector-deepfake-api
     runtime: python
@@ -9,7 +10,7 @@
     envVars:
       - key: PYTHON_VERSION
         value: "3.12"
-      - key: MAX_MIEMBROS        # menos modelos por etapa = menos memoria y más rapidez (quítala si el plan lo aguanta)
+      - key: MAX_MIEMBROS
         value: "3"
-      - key: ALLOWED_ORIGINS     # dirección del frontend en Vercel, por ejemplo https://mi-proyecto.vercel.app
+      - key: ALLOWED_ORIGINS
         sync: false
