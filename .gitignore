@@ -1,9 +1,10 @@
 .env
 venv/
 __pycache__/
-modelos/*.pt
-datos/
-resultados_cv/
+resultados_cv/**/*
+!resultados_cv/**/
+!resultados_cv/modelos.json
+!resultados_cv/**/*.pt
 .obsidian
 CAMBIOS_BACKEND.md
 diagnostico_orientacion.py 

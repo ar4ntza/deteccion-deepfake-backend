@@ -1,0 +1,9 @@
+# Mínimo para correr la API (no incluye lo de entrenamiento: scikit-learn, matplotlib, pandas, seaborn, jupyter)
+--extra-index-url https://download.pytorch.org/whl/cpu   # torch solo CPU: más liviano, ideal para Render
+torch>=2.0
+numpy>=1.24
+librosa>=0.10
+soundfile>=0.12
+fastapi
+uvicorn[standard]
+python-multipart

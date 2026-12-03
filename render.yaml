@@ -1,0 +1,15 @@
+# Despliegue del backend en Render (Blueprint).
+  - type: web
+    name: detector-deepfake-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-backend.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /salud
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: MAX_MIEMBROS        # menos modelos por etapa = menos memoria y más rapidez (quítala si el plan lo aguanta)
+        value: "3"
+      - key: ALLOWED_ORIGINS     # dirección del frontend en Vercel, por ejemplo https://mi-proyecto.vercel.app
+        sync: false
